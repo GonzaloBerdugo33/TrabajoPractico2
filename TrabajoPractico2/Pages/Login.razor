@@ -1,0 +1,47 @@
+﻿@page "/login"
+
+<div class="container mt-5">
+    <div class="card mx-auto" style="width: 400px;">
+        <div class="card-body">
+            <h3>Iniciar Sesión</h3>
+
+            <div class="mb-3">
+                <label>Usuario: </label>
+                <input type="text" class="form-control" @bind="Usuario" />
+            </div>
+
+            <div class="mb-3">
+                <label>Contraseña: </label>
+                <input type="password" class="form-control" @bind="Contraseña" />
+            </div>
+
+            <button class="btn btn-primary" @onclick="ValidarAcceso">Iniciar Sesión</button>
+            @if (!string.IsNullOrEmpty(mensaje))
+                {
+                    <div class="alert @claseAlerta mt-3">@mensaje</div>
+                }
+       </div>
+    </div>
+</div>
+
+@code {
+
+    private string Usuario = "";
+    private string Contraseña = "";
+    private string mensaje = "";
+    private string claseAlerta = "";
+
+    private void ValidarAcceso()
+    {
+        if (Usuario == "alumno" && Contraseña == "1234")
+        {
+            mensaje = "¡Bienvenido, alumno!";
+            claseAlerta = "alert-success";
+        }
+        else
+        {
+            mensaje = "Usuario o contraseña incorrectos.";
+            claseAlerta = "alert-danger";
+        }
+    }
+}

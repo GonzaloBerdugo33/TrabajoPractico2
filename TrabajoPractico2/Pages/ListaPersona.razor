@@ -1,0 +1,55 @@
+﻿@page "/lista-persona"
+@using TrabajoPractico2.Models
+
+<div class="container">
+
+    <h3>Lista de Personas</h3>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre Completo</th>
+                <th>Email</th>
+                <th>Domicilio</th>
+                <th>Fecha de Nacimiento</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var persona in personas)
+            {
+                <tr>
+                    <td>@persona.Id</td>
+                    <td>@persona.NombreCompleto</td>
+                    <td>@persona.Email</td>
+                    <td>@persona.Domicilio</td>
+                    <td>@persona.FechaNacimiento.ToShortDateString()</td>
+                    <td>
+                        <img src="@persona.RutaImagen" 
+                            alt="Foto de @persona.NombreCompleto" 
+                            style="width: 50px; height: 50px; border-radius: 50%;" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+
+@code {
+    List<Persona> personas = new List<Persona>(); 
+
+    protected override void OnInitialized()
+    {
+        personas.Add(new Persona { Id = 1, NombreCompleto = "Juan Pérez", Email = "juan.perez@example.com", Domicilio = "Calle 123", RutaImagen = "img/Avatar.png", FechaNacimiento = new DateTime(2000, 1, 1) });
+        personas.Add(new Persona { Id = 2, NombreCompleto = "María Gómez", Email = "maria.gomez@example.com", Domicilio = "Avenida 456", RutaImagen = "img/Avatar.png", FechaNacimiento = new DateTime(1998, 3, 5) });
+        personas.Add(new Persona { Id = 3, NombreCompleto = "Carlos López", Email = "carlos.lopez@example.com", Domicilio = "Boulevard 789", RutaImagen = "img/Avatar.png", FechaNacimiento = new DateTime(1995, 7, 20) });
+        personas.Add(new Persona { Id = 4, NombreCompleto = "Ana Martínez", Email = "ana.martinez@example.com", Domicilio = "Calle 321", RutaImagen = "img/Avatar.png", FechaNacimiento = new DateTime(2002, 11, 15) });
+        personas.Add(new Persona { Id = 5, NombreCompleto = "Luis Rodríguez", Email = "luis.rodriguez@example.com", Domicilio = "Avenida 654", RutaImagen = "img/Avatar.png", FechaNacimiento = new DateTime(1990, 5, 10) });
+        personas.Add(new Persona { Id = 6, NombreCompleto = "Sofía Fernández", Email = "sofia.fernandez@example.com", Domicilio = "Calle 987", RutaImagen = "img/Avatar.png", FechaNacimiento = new DateTime(1999, 5, 10) });
+        personas.Add(new Persona { Id = 7, NombreCompleto = "Diego Sánchez", Email = "diego.sanchez@example.com", Domicilio = "Boulevard 321", RutaImagen = "img/Avatar.png", FechaNacimiento = new DateTime(1997, 8, 25) });
+        personas.Add(new Persona { Id = 8, NombreCompleto = "Laura Gómez", Email = "laura.gomez@example.com", Domicilio = "Avenida 987", RutaImagen = "img/Avatar.png", FechaNacimiento = new DateTime(2001, 2, 14) });
+        personas.Add(new Persona { Id = 9, NombreCompleto = "Miguel Torres", Email = "miguel.torres@example.com", Domicilio = "Calle 654", RutaImagen = "img/Avatar.png", FechaNacimiento = new DateTime(1996, 9, 30) });
+        personas.Add(new Persona { Id = 10, NombreCompleto = "Isabella Ramírez", Email = "isabella.ramirez@example.com", Domicilio = "Boulevard 123", RutaImagen = "img/Avatar.png", FechaNacimiento = new DateTime(2000, 12, 25) });
+    }
+}
